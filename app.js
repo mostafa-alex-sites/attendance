@@ -20,6 +20,8 @@ const timeOf = s => s.slice(11, 16);
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const monthName = k => `${MONTHS[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`;
 const shiftMonth = (k, d) => { const dt = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1 + d, 1); return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}`; };
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const dayName = d => DAYS[new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)).getDay()];
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -55,7 +57,7 @@ function render() {
     <div class="line net"><span>صافي المرتب</span><b>${net < 0 ? '-' : ''}${money(net)}</b></div>
     <p class="formula">المعادلة: ${Math.round(totalH * 100) / 100} ساعة × ${RATE} ÷ ${DIVISOR}</p></section>
   <section class="card"><h2>الشفتات</h2>
-    ${shifts.length ? shifts.map(s => `<div class="row"><div><div class="date">${s.start.slice(0, 10)}</div><div class="sub">${s.end ? timeOf(s.end) : 'شغال'} ← ${timeOf(s.start)}</div></div><b>${s.end ? fmtH(hoursOf(s)) : ''}</b><button type="button" class="del" data-del="shifts:${s.id}">${confirmDel === s.id ? 'تأكيد الحذف' : 'حذف'}</button></div>`).join('') : '<p class="formula">مفيش شفتات في الشهر ده.</p>'}</section>
+    ${shifts.length ? shifts.map(s => `<div class="row"><div><div class="date">${s.start.slice(0, 10)} <span class="day">${dayName(s.start)}</span></div><div class="sub">${s.end ? timeOf(s.end) : 'شغال'} ← ${timeOf(s.start)}</div></div><b>${s.end ? fmtH(hoursOf(s)) : ''}</b><button type="button" class="del" data-del="shifts:${s.id}">${confirmDel === s.id ? 'تأكيد الحذف' : 'حذف'}</button></div>`).join('') : '<p class="formula">مفيش شفتات في الشهر ده.</p>'}</section>
   <section class="card"><h2>نسيت تسجل؟ ضيف شفت</h2>
     <label>دخول<input type="datetime-local" id="mStart" value="${esc(mStart)}"></label>
     <label>خروج<input type="datetime-local" id="mEnd" value="${esc(mEnd)}"></label>
@@ -66,7 +68,7 @@ function render() {
     <label>ملاحظة (اختياري)<input type="text" id="lNote" value="${esc(lNote)}"></label>
     <button type="button" class="soft add" id="addLoan">إضافة سلفة</button>
     ${err ? `<p class="err">${esc(err)}</p>` : ''}
-    ${loans.map(l => `<div class="row"><div><div class="date">${l.date}</div>${l.note ? `<div class="sub">${esc(l.note)}</div>` : ''}</div><b>${money(l.amount)}</b><button type="button" class="del" data-del="loans:${l.id}">${confirmDel === l.id ? 'تأكيد الحذف' : 'حذف'}</button></div>`).join('')}</section>
+    ${loans.map(l => `<div class="row"><div><div class="date">${l.date} <span class="day">${dayName(l.date)}</span></div>${l.note ? `<div class="sub">${esc(l.note)}</div>` : ''}</div><b>${money(l.amount)}</b><button type="button" class="del" data-del="loans:${l.id}">${confirmDel === l.id ? 'تأكيد الحذف' : 'حذف'}</button></div>`).join('')}</section>
   <p class="foot">السلف بتتخصم من مرتب الشهر اللي تاريخها فيه. البيانات بتتحفظ على الموبايل ده. الأوقات بتوقيت الموبايل.</p>`;
   const $ = id => document.getElementById(id);
   $('in').onclick = () => { data.shifts.push({ id: uid(), start: toLocal(new Date()), end: null }); save(); render(); };
