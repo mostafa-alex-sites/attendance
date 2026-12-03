@@ -59,11 +59,11 @@ function render() {
   <section class="card"><h2>الشفتات</h2>
     ${shifts.length ? shifts.map(s => `<div class="row"><div><div class="date">${s.start.slice(0, 10)} <span class="day">${dayName(s.start)}</span></div><div class="sub">${s.end ? timeOf(s.end) : 'شغال'} ← ${timeOf(s.start)}</div></div><b>${s.end ? fmtH(hoursOf(s)) : ''}</b><button type="button" class="del" data-del="shifts:${s.id}">${confirmDel === s.id ? 'تأكيد الحذف' : 'حذف'}</button></div>`).join('') : '<p class="formula">مفيش شفتات في الشهر ده.</p>'}</section>
   <section class="card"><h2>نسيت تسجل؟ ضيف شفت</h2>
-    <label>دخول<input type="datetime-local" id="mStart" value="${esc(mStart)}"></label>
-    <label>خروج<input type="datetime-local" id="mEnd" value="${esc(mEnd)}"></label>
+    <label>دخول <span class="day" id="dMs">${mStart ? dayName(mStart) : ''}</span><input type="datetime-local" id="mStart" value="${esc(mStart)}"></label>
+    <label>خروج <span class="day" id="dMe">${mEnd ? dayName(mEnd) : ''}</span><input type="datetime-local" id="mEnd" value="${esc(mEnd)}"></label>
     <button type="button" class="soft add" id="addShift">إضافة الشفت</button></section>
   <section class="card"><h2>السلف</h2>
-    <label>التاريخ<input type="date" id="lDate" value="${esc(lDate)}"></label>
+    <label>التاريخ <span class="day" id="dL">${lDate ? dayName(lDate) : ''}</span><input type="date" id="lDate" value="${esc(lDate)}"></label>
     <label>المبلغ<input type="number" inputmode="decimal" min="0" id="lAmt" value="${esc(lAmt)}"></label>
     <label>ملاحظة (اختياري)<input type="text" id="lNote" value="${esc(lNote)}"></label>
     <button type="button" class="soft add" id="addLoan">إضافة سلفة</button>
@@ -75,8 +75,8 @@ function render() {
   $('out').onclick = () => { data.shifts.forEach(s => { if (!s.end) s.end = toLocal(new Date()); }); save(); render(); };
   $('prev').onclick = () => { month = shiftMonth(month, -1); render(); };
   $('next').onclick = () => { month = shiftMonth(month, 1); render(); };
-  $('mStart').oninput = e => mStart = e.target.value; $('mEnd').oninput = e => mEnd = e.target.value;
-  $('lDate').oninput = e => lDate = e.target.value; $('lAmt').oninput = e => lAmt = e.target.value; $('lNote').oninput = e => lNote = e.target.value;
+  $('mStart').oninput = e => { mStart = e.target.value; $('dMs').textContent = mStart ? dayName(mStart) : ''; }; $('mEnd').oninput = e => { mEnd = e.target.value; $('dMe').textContent = mEnd ? dayName(mEnd) : ''; };
+  $('lDate').oninput = e => { lDate = e.target.value; $('dL').textContent = lDate ? dayName(lDate) : ''; }; $('lAmt').oninput = e => lAmt = e.target.value; $('lNote').oninput = e => lNote = e.target.value;
   $('addShift').onclick = () => {
     if (!mStart || !mEnd || mEnd <= mStart) { err = 'اكتب وقت الدخول والخروج، والخروج لازم يكون بعد الدخول.'; render(); return; }
     err = ''; data.shifts.push({ id: uid(), start: mStart, end: mEnd }); mStart = mEnd = ''; save(); render();
