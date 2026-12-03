@@ -31,3 +31,4 @@ input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #d
 .err { color: #b3261e; margin: 8px 0; }
 .foot { color: #8a877f; font-size: 15px; padding: 0 8px; }
 #install { display: none; width: 100%; margin-bottom: 16px; background: #144678; color: #fff; }
+.day { font-size: 15px; color: #20705e; margin-inline-start: 8px; }
