@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f3ee; color: #222; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+.top { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; }
+.top img { width: 44px; height: 44px; border-radius: 10px; }
+h1 { font-size: 28px; margin: 0; }
+.state { color: #20705e; font-size: 18px; margin-top: 4px; }
+.card { background: #fff; border-radius: 24px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.card h2 { font-size: 18px; margin: 0 0 16px; }
+.actions { display: flex; gap: 14px; }
+.actions > * { flex: 1; }
+button { font: inherit; font-size: 17px; border: 0; border-radius: 18px; min-height: 56px; padding: 0 16px; cursor: pointer; }
+.in { background: #20705e; color: #fff; }
+.out { background: #d9534f; color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+.soft { background: #e8e3d9; color: #222; }
+.add { margin-top: 4px; }
+.month { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.month button { min-height: 50px; font-size: 15px; }
+.line { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #e6e2da; font-size: 17px; }
+.net { border-bottom: 0; color: #20705e; }
+.net b { font-size: 26px; }
+.formula { color: #8a877f; font-size: 15px; margin: 8px 0 0; }
+.row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e6e2da; }
+.row > div { flex: 1; }
+.date { font-size: 18px; }
+.sub { font-size: 15px; color: #8a877f; }
+.del { background: none; color: #b3261e; font-size: 16px; min-height: 0; padding: 8px; }
+label { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 16px; color: #555; }
+input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #d8d2c6; border-radius: 16px; background: #fff; color: #222; min-height: 50px; width: 100%; }
+.err { color: #b3261e; margin: 8px 0; }
+.foot { color: #8a877f; font-size: 15px; padding: 0 8px; }
+#install { display: none; width: 100%; margin-bottom: 16px; background: #144678; color: #fff; }
